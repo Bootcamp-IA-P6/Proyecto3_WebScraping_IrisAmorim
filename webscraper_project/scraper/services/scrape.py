@@ -15,14 +15,23 @@ def scrape_website():
     options.add_argument('--no-sandbox')  # Requerido para algunos servidores
     options.add_argument('--disable-dev-shm-usage')  # Para evitar errores de memoria
 
+# ----- config para Chrome ----- 
     # 🔹 Aquí inicializamos correctamente `service`
-    service = Service(ChromeDriverManager().install())
+    #service = Service(ChromeDriverManager().install())
 
     # Para Chrome
     # Selenium Manager se encargará de descargar y gestionar el WebDriver
     #service = Service()  # No es necesario especificar el ejecutable
-    driver = webdriver.Chrome(service=service, options=options)
+    #driver = webdriver.Chrome(service=service, options=options)
+# -----------------------------
 
+# ----- Config para Firefox ----- 
+   # Configurar el servicio de GeckoDriver
+    service = Service("/usr/local/bin/geckodriver")
+    # Crear el WebDriver de Firefox
+    driver = webdriver.Firefox(service=service, options=options)
+
+#----------------------------------
     # Navegar al sitio web
     url = "https://books.toscrape.com/catalogue/category/books/travel_2/index.html"
     driver.get(url)
